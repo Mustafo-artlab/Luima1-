@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Lumina AI</title>
+<style>
+:root{--bg:#F7F6F2;--glass:rgba(255,253,249,.78);--bdr:rgba(255,255,255,.92);--txt:#1F1E1C;--sub:#6E6A63;--usr:rgba(234,229,219,.88);--ai:rgba(255,255,255,.84);--acc:#2C2B29}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;height:100dvh;background:var(--bg);background-image:radial-gradient(circle at 12% 12%,#FFF 0%,#F4F1EA 48%,#EAE5DA 100%);color:var(--txt);overflow:hidden;display:flex;flex-direction:column}
+header{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;z-index:20;flex-shrink:0}
+.hl{display:flex;align-items:center;gap:12px}
+.ib{width:38px;height:38px;border-radius:12px;border:1px solid rgba(0,0,0,.07);background:rgba(255,255,255,.78);color:var(--txt);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px}
+.ib:active{transform:scale(.92)}
+.brand{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:4px 6px}
+.dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,#2C2B29,#7A756D)}
+.brand h1{font-size:17px;font-weight:600}
+#ov{display:none;position:fixed;inset:0;background:rgba(30,28,25,.28);backdrop-filter:blur(4px);z-index:40}
+#ov.on{display:block}
+#sb{position:fixed;top:0;left:-290px;width:280px;height:100dvh;background:rgba(250,248,243,.96);backdrop-filter:blur(26px);border-right:1px solid #FFF;z-index:50;display:flex;flex-direction:column;padding:16px 14px;transition:left .25s ease}
+#sb.on{left:0}
+.nc{width:100%;padding:12px 14px;border-radius:16px;border:1px solid rgba(0,0,0,.08);background:#FFF;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;cursor:pointer;margin-bottom:14px}
+.st{font-size:11px;font-weight:600;text-transform:uppercase;color:var(--sub);padding:0 6px 8px}
+#cl{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.ci{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:14px;font-size:14px;cursor:pointer}
+.ci.act{background:rgba(232,227,217,.9);font-weight:500}
+.ct{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;padding-right:8px}
+.db{background:none;border:none;color:#969188;font-size:18px;cursor:pointer;padding:2px 6px}
+#cc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 14px;display:flex;flex-direction:column;gap:14px}
+.mw{display:flex;flex-direction:column;max-width:88%}
+.mw.u{align-self:flex-end;align-items:flex-end}
+.mw.a{align-self:flex-start;align-items:flex-start}
+.msg{padding:12px 16px;border-radius:20px;font-size:15px;line-height:1.55;word-wrap:break-word;backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(60,55,45,.06);width:100%}
+.u .msg{background:var(--usr);border:1px solid rgba(255,255,255,.92);border-bottom-right-radius:6px;white-space:pre-wrap}
+.a .msg{background:var(--ai);border:1px solid var(--bdr);border-bottom-left-radius:6px}
+.a .msg pre{background:#262523;color:#F4F1EA;padding:10px;border-radius:10px;overflow-x:auto;margin:6px 0;font-size:13px}
+.a .msg code{background:rgba(0,0,0,.06);padding:2px 4px;border-radius:5px;font-size:13.5px}
+.a .msg pre code{background:none;padding:0}
+.cp{background:none;border:none;font-size:11.5px;color:var(--sub);cursor:pointer;margin-top:4px;padding:2px 6px}
+.cur::after{content:'▋';margin-left:2px;font-size:13px;color:var(--sub);animation:bl .8s infinite}
+@keyframes bl{50%{opacity:0}}
+.iw{padding:8px 14px;padding-bottom:calc(58px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(247,246,242,.98) 65%,rgba(247,246,242,0));flex-shrink:0}
+.ibx{display:flex;align-items:flex-end;gap:10px;background:rgba(255,255,255,.9);backdrop-filter:blur(22px);border:1px solid #FFF;border-radius:26px;padding:8px 10px 8px 18px;box-shadow:0 10px 30px rgba(50,45,35,.07)}
+textarea{flex:1;border:none;background:transparent;resize:none;font-size:16px;line-height:1.4;max-height:120px;padding:6px 0;color:var(--txt);outline:none}
+#snd{width:38px;height:38px;border-radius:50%;border:none;background:var(--acc);color:#FAF9F6;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:18px;font-weight:bold}
+#snd.stp{background:#57534E}
+#am{display:none;position:fixed;inset:0;background:rgba(30,28,25,.35);backdrop-filter:blur(10px);z-index:100;align-items:center;justify-content:center;padding:20px}
+.mc{width:100%;max-width:360px;background:rgba(252,250,246,.97);border:1px solid #FFF;border-radius:24px;padding:22px}
+.mc h2{font-size:17px;margin-bottom:6px}
+.mc p{font-size:13px;color:var(--sub);margin-bottom:14px}
+.mc input,.mc select{width:100%;padding:12px;border-radius:14px;border:1px solid rgba(0,0,0,.1);background:#FFF;font-size:15px;margin-bottom:10px;outline:none}
+.ma{display:flex;gap:10px;margin-top:6px}
+.btn{flex:1;padding:11px;border-radius:14px;border:none;font-size:14px;font-weight:500;cursor:pointer}
+.bs{background:var(--acc);color:#FFF}
+.bc{background:rgba(0,0,0,.07);color:var(--txt)}
+</style>
+</head>
+<body>
+<div id="ov"></div>
+<aside id="sb">
+  <button class="nc" id="snc"><span>Yangi chat</span><span>+</span></button>
+  <div class="st">Suhbatlar ro'yxati</div>
+  <div id="cl"></div>
+</aside>
+<header>
+  <div class="hl">
+    <button class="ib" id="mb">☰</button>
+    <div class="brand" id="adm"><div class="dot"></div><h1>Lumina AI</h1></div>
+  </div>
+  <button class="ib" id="hnc">✎</button>
+</header>
+<div id="cc"></div>
+<div class="iw"><div class="ibx"><textarea id="inp" rows="1" placeholder="Xabar yozing..."></textarea><button id="snd">↑</button></div></div>
+<div id="am"><div class="mc">
+  <h2>Admin Sozlamalari</h2><p>API kalit va modelni kiriting.</p>
+  <input type="password" id="aki" placeholder="AIzaSy... API kalit">
+  <select id="ms"><option value="gemini-2.5-flash">gemini-2.5-flash</option><option value="gemini-2.0-flash">gemini-2.0-flash</option><option value="gemini-1.5-flash">gemini-1.5-flash</option></select>
+  <div class="ma"><button class="btn bc" id="cm">Yopish</button><button class="btn bs" id="sa">Saqlash</button></div>
+</div></div>
+<script>
+(function(){
+var k1="AQ.Ab8RN6I2Gr8qy4Kss_1v700y",k2="2N0SEDI_TBdVl7GgicPCnw3PxA",DEF=k1+k2;
+var st={g:function(k,d){try{var v=localStorage.getItem(k);return v!==null?v:d}catch(e){return d}},s:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var key=st.g('la_k','')||DEF,mod=st.g('la_m','gemini-2.5-flash');
+var tc=0,tt=null,am=document.getElementById('am'),aki=document.getElementById('aki'),ms=document.getElementById('ms');
+document.getElementById('adm').onclick=function(){tc++;clearTimeout(tt);tt=setTimeout(function(){tc=0},1500);if(tc>=5){tc=0;aki.value=key;ms.value=mod;am.style.display='flex'}};
+document.getElementById('cm').onclick=function(){am.style.display='none'};
+document.getElementById('sa').onclick=function(){key=aki.value.trim()||DEF;mod=ms.value;st.s('la_k',key);st.s('la_m',mod);am.style.display='none'};
+
+var chats=[];try{chats=JSON.parse(st.g('la_c','[]'));if(!Array.isArray(chats))chats=[]}catch(e){chats=[]}
+var cid=null,gen=false,ac=null,gi=null;
+var cc=document.getElementById('cc'),cl=document.getElementById('cl'),sb=document.getElementById('sb'),ov=document.getElementById('ov'),inp=document.getElementById('inp'),snd=document.getElementById('snd');
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function md(t){var s=esc(t);s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');return s.replace(/\n/g,'<br>')}
+function save(){st.s('la_c',JSON.stringify(chats));rList()}
+function oSb(){sb.classList.add('on');ov.classList.add('on')}
+function cSb(){sb.classList.remove('on');ov.classList.remove('on')}
+document.getElementById('mb').onclick=oSb;ov.onclick=cSb;
+function sc(f){if(f||(cc.scrollHeight-cc.scrollTop-cc.clientHeight)<120)cc.scrollTop=cc.scrollHeight}
+function setBtn(g){gen=g;snd.textContent=g?'■':'↑';snd.classList.toggle('stp',g)}
+
+function newChat(anim){
+  if(gen&&ac)ac.abort();
+  var cur=chats.find(function(c){return c.id===cid});
+  if(cur&&cur.m.length===0){cSb();return}
+  cid='c_'+Date.now();chats.unshift({id:cid,t:'Yangi suhbat',m:[]});
+  save();rMsg(anim);cSb();
+}
+document.getElementById('snc').onclick=function(){newChat(true)};
+document.getElementById('hnc').onclick=function(){newChat(true)};
+
+function delChat(id,e){
+  e.stopPropagation();if(gen&&cid===id&&ac)ac.abort();
+  chats=chats.filter(function(c){return c.id!==id});
+  if(cid===id){if(chats.length)cid=chats[0].id;else{newChat(true);return}}
+  save();rMsg(false);
+}
+
+function rList(){
+  cl.innerHTML='';
+  chats.forEach(function(c){
+    var d=document.createElement('div');d.className='ci'+(c.id===cid?' act':'');
+    d.onclick=function(){if(gen&&ac)ac.abort();cid=c.id;rList();rMsg(false);cSb()};
+    var sp=document.createElement('span');sp.className='ct';sp.textContent=c.t;
+    var db=document.createElement('button');db.className='db';db.innerHTML='&times;';db.onclick=function(e){delChat(c.id,e)};
+    d.appendChild(sp);d.appendChild(db);cl.appendChild(d);
+  });
+}
+
+function addCp(w,txt){
+  var b=document.createElement('button');b.className='cp';b.textContent='Nusxalash';
+  b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){b.textContent='Nusxalandi ✓';setTimeout(function(){b.textContent='Nusxalash'},1400)})};
+  w.appendChild(b);
+}
+
+function mkEl(r,txt,cp){
+  var w=document.createElement('div');w.className='mw '+(r==='user'?'u':'a');
+  var b=document.createElement('div');b.className='msg';
+  if(r==='user')b.textContent=txt;else b.innerHTML=md(txt);
+  w.appendChild(b);if(r!=='user'&&cp&&txt)addCp(w,txt);
+  return {w:w,b:b};
+}
+
+function typeW(el,txt){
+  clearInterval(gi);
+  return new Promise(function(res){
+    el.textContent='';el.classList.add('cur');var i=0;
+    gi=setInterval(function(){el.textContent+=txt.charAt(i);i++;sc(false);if(i>=txt.length){clearInterval(gi);el.classList.remove('cur');res()}},22);
+  });
+}
+
+function rMsg(anim){
+  clearInterval(gi);cc.innerHTML='';
+  var c=chats.find(function(x){return x.id===cid});
+  if(!c||!c.m.length){
+    var e=mkEl('ai','',false);cc.appendChild(e.w);
+    if(anim)typeW(e.b,"Assalomu alaykum! Qanday yordam kerak?");else e.b.textContent="Assalomu alaykum! Qanday yordam kerak?";
+    return;
+  }
+  c.m.forEach(function(m){cc.appendChild(mkEl(m.r,m.t,m.r!=='user').w)});sc(true);
+}
+
+inp.oninput=function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'};
+
+async function ask(hist,mName,el,sig){
+  var u='https://generativelanguage.googleapis.com/v1beta/models/'+mName+':streamGenerateContent?alt=sse&key='+encodeURIComponent(key);
+  var res=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:hist}),signal:sig});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  var rd=res.body.getReader(),dec=new TextDecoder('utf-8'),full='',buf='';
+  el.innerHTML='';el.classList.add('cur');
+  while(true){
+    var r=await rd.read();if(r.done)break;
+    buf+=dec.decode(r.value,{stream:true});
+    var ls=buf.split('\n');buf=ls.pop();
+    for(var i=0;i<ls.length;i++){
+      if(ls[i].indexOf('data: ')===0){
+        var j=ls[i].slice(6).trim();if(!j||j==='[DONE]')continue;
+        try{var p=JSON.parse(j),ch=p.candidates[0].content.parts[0].text||'';if(ch){full+=ch;el.innerHTML=md(full);sc(false)}}catch(e){}
+      }
+    }
+  }
+  el.classList.remove('cur');return full||'Javob olinmadi.';
+}
+
+async function send(){
+  if(gen){if(ac)ac.abort();return}
+  var t=inp.value.trim();if(!t)return;
+  var c=chats.find(function(x){return x.id===cid});if(!c)return;
+  if(!c.m.length){clearInterval(gi);cc.innerHTML='';c.t=t.length>26?t.slice(0,26)+'...':t}
+  c.m.push({r:'user',t:t});save();
+  cc.appendChild(mkEl('user',t,false).w);
+  inp.value='';inp.style.height='auto';sc(true);
+  var ae=mkEl('ai','',false);ae.b.classList.add('cur');cc.appendChild(ae.w);sc(true);
+  if(!key){setBtn(true);await typeW(ae.b,"Kechirasiz, xizmat vaqtincha faol emas.");setBtn(false);return}
+  setBtn(true);ac=new AbortController();
+  var h=c.m.map(function(x){return{role:x.r==='user'?'user':'model',parts:[{text:x.t}]}});
+  try{
+    var rep=await ask(h,mod,ae.b,ac.signal);
+    c.m.push({r:'model',t:rep});addCp(ae.w,rep);save();
+  }catch(e){
+    if(e.name==='AbortError'){ae.b.classList.remove('cur');var pt=ae.b.innerText.trim();if(pt){c.m.push({r:'model',t:pt});addCp(ae.w,pt);save()}}
+    else{
+      try{var fb=mod==='gemini-2.5-flash'?'gemini-2.0-flash':'gemini-2.5-flash',r2=await ask(h,fb,ae.b,ac.signal);c.m.push({r:'model',t:r2});addCp(ae.w,r2);save()}
+      catch(e2){ae.b.classList.remove('cur');await typeW(ae.b,"Aloqa uzildi. API kalit yoki internetni tekshiring.")}
+    }
+  }finally{ac=null;setBtn(false);sc(false)}
+}
+
+snd.onclick=send;
+inp.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+if(!chats.length)newChat(true);else{cid=chats[0].id;rList();rMsg(true)}
+})();
+</script>
+</body>
+</html>
